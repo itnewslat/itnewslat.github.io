@@ -6,7 +6,7 @@ published: true
 superNews: false
 superArticle: false
 year: '2026'
-title: "OpenAI en Caracas con Damasco con el primer curso oficial de IA en Venezuela"
+title: "OpenAI en Caracas: Damasco con el primer curso oficial de IA en Venezuela"
 image: >-
   https://raw.githubusercontent.com/itnewslat/assets/refs/heads/master/img/540x320/openai-en-caracas-con-damasco-con-el-primer-curs-p.jpg
 detail-image: >-
