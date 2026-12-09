@@ -3,7 +3,7 @@ layout: posts
 color-schema: red-dark
 date: '2026-10-19 15:57 -0400'
 published: true
-superNews: true
+superNews: false
 superArticle: false
 year: '2026'
 title: "El Futuro Ya Está Operando: Abside Redefine la IA Empresarial"
