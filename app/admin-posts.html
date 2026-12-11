@@ -1395,9 +1395,15 @@
           </div>
 
           <div class="form-group">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:7px;">
               <label class="form-label" for="postTitle" style="margin-bottom:0;">Título de la Nota <span class="req">*</span> <span id="titleModeBadge" style="font-size:11px; font-weight:normal; color:var(--text-muted);">(Modo Directo)</span></label>
-              <span id="titleCharCounter" style="font-size:11.5px; font-family:'JetBrains Mono', monospace; font-weight:600; color:var(--text-muted);">0 / 80 máx.</span>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-size:11.5px; color:var(--text-muted); user-select:none;" title="Desbloquea el límite de 80 caracteres para titulares especiales">
+                  <input type="checkbox" id="allowExtendedTitle" style="accent-color:#f59e0b; cursor:pointer;">
+                  <span>Permitir &gt; 80 (caso especial)</span>
+                </label>
+                <span id="titleCharCounter" style="font-size:11.5px; font-family:'JetBrains Mono', monospace; font-weight:600; color:var(--text-muted);">0 / 80 máx.</span>
+              </div>
             </div>
             <input type="text" id="postTitle" class="input-text" maxlength="80" placeholder="Ej. ABSIDE presenta soluciones de inteligencia artificial para la banca..." required>
           </div>
@@ -2084,6 +2090,21 @@ Puedes usar el botón '✨ Auto-Formatear Nota' después de pegar desde Word, PD
 
       const MAX_HEADLINE_CHARS = 80;
       const titleCharCounter = document.getElementById('titleCharCounter');
+      const allowExtendedTitle = document.getElementById('allowExtendedTitle');
+
+      function syncHeadlineLimitState() {
+        if (!allowExtendedTitle || !postTitle) return;
+        if (allowExtendedTitle.checked) {
+          postTitle.removeAttribute('maxlength');
+        } else {
+          postTitle.setAttribute('maxlength', String(MAX_HEADLINE_CHARS));
+        }
+        updateTitleCharCounter();
+      }
+
+      if (allowExtendedTitle) {
+        allowExtendedTitle.addEventListener('change', syncHeadlineLimitState);
+      }
 
       function enforceHeadlineMax80(rawText) {
         if (!rawText) return '';
@@ -2093,7 +2114,8 @@ Puedes usar el botón '✨ Auto-Formatear Nota' después de pegar desde Word, PD
           .replace(/\s+/g, ' ')
           .trim();
 
-        if (h.length > MAX_HEADLINE_CHARS) {
+        const isExtended = allowExtendedTitle && allowExtendedTitle.checked;
+        if (!isExtended && h.length > MAX_HEADLINE_CHARS) {
           // Intentar cortar primero por coma, punto y coma o dos puntos si queda entre 40 y 80 caracteres
           const clauseCut = h.split(/[,;:]\s+/)[0];
           if (clauseCut.length >= 42 && clauseCut.length <= MAX_HEADLINE_CHARS) {
@@ -2112,13 +2134,23 @@ Puedes usar el botón '✨ Auto-Formatear Nota' después de pegar desde Word, PD
       function updateTitleCharCounter() {
         if (!titleCharCounter) return;
         const len = postTitle.value.length;
-        titleCharCounter.textContent = `${len} / ${MAX_HEADLINE_CHARS} máx.`;
-        if (len > MAX_HEADLINE_CHARS) {
-          titleCharCounter.style.color = '#f87171';
-        } else if (len >= 65) {
-          titleCharCounter.style.color = '#34d399';
+        if (len > MAX_HEADLINE_CHARS && allowExtendedTitle && !allowExtendedTitle.checked) {
+          allowExtendedTitle.checked = true;
+          postTitle.removeAttribute('maxlength');
+        }
+        const isExtended = allowExtendedTitle && allowExtendedTitle.checked;
+        if (isExtended) {
+          titleCharCounter.textContent = `${len} caracteres (extendido)`;
+          titleCharCounter.style.color = len > MAX_HEADLINE_CHARS ? '#fbbf24' : '#34d399';
         } else {
-          titleCharCounter.style.color = 'var(--text-muted)';
+          titleCharCounter.textContent = `${len} / ${MAX_HEADLINE_CHARS} máx.`;
+          if (len > MAX_HEADLINE_CHARS) {
+            titleCharCounter.style.color = '#f87171';
+          } else if (len >= 65) {
+            titleCharCounter.style.color = '#34d399';
+          } else {
+            titleCharCounter.style.color = 'var(--text-muted)';
+          }
         }
       }
 
