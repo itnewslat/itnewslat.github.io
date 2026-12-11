@@ -6,7 +6,7 @@ published: true
 superNews: true
 superArticle: false
 year: '2026'
-title: "2027: El año en que la Inteligencia Artificial empresarial"
+title: "2027: El año en que la IA empresarial deberá rendir cuentas financieras en Latinoamérica"
 image-banner: >-
   https://raw.githubusercontent.com/itnewslat/assets/refs/heads/master/img/1200x450/IA-Carlos-B-l.jpg
 image: >-
