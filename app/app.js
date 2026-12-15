@@ -272,8 +272,9 @@
     let addedCount = 0;
 
     try {
+      const sanitizedXml = xmlString.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '');
       const parser = new DOMParser();
-      const xmlDoc = parser.parseFromString(xmlString, 'application/xml');
+      const xmlDoc = parser.parseFromString(sanitizedXml, 'application/xml');
       const items = xmlDoc.querySelectorAll('item');
       if (!items || items.length === 0) return 0;
 
