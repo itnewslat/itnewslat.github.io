@@ -1448,6 +1448,77 @@
 Puedes usar el botón '✨ Auto-Formatear Nota' después de pegar desde Word, PDF o correo para limpiar saltos de línea y dar formato en 1 clic."></textarea>
         </div>
 
+        <!-- Generador Opcional de Reel Vertical (@ERINCONM) -->
+        <div class="panel-card" style="border: 1px solid rgba(56, 189, 248, 0.35); background: linear-gradient(180deg, rgba(11, 23, 52, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%);">
+          <div class="panel-title" style="border-bottom-color: rgba(56, 189, 248, 0.2); margin-bottom: 0;">
+            <span style="display:flex; align-items:center; gap:8px;">
+              <i class="ri-movie-2-fill" style="color:#38bdf8; font-size:20px;"></i>
+              <span>Generador de Reel Vertical (<code>@ERINCONM</code> · 9:16)</span>
+            </span>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:12px; color:#7dd3fc; font-weight:600;">
+              <input type="checkbox" id="toggleReelStudio" style="width:16px; height:16px; accent-color:#38bdf8;" />
+              <span>Activar generador de video</span>
+            </label>
+          </div>
+
+          <div id="reelStudioBody" style="display:none; margin-top:16px;">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:14px;">
+              <div>
+                <label class="label" style="font-size:12px; color:#94a3b8; display:block; margin-bottom:4px;">Tipo de Reel</label>
+                <select id="reelModeSelect" class="input-custom" style="width:100%;">
+                  <option value="news">📰 Basado en la Noticia actual del panel</option>
+                  <option value="opinion">💬 Comentario / Opinión libre (@ERINCONM)</option>
+                </select>
+              </div>
+              <div>
+                <label class="label" style="font-size:12px; color:#94a3b8; display:block; margin-bottom:4px;">Imagen para láminas 2, 3 y 4</label>
+                <div style="display:flex; gap:8px; align-items:center;">
+                  <select id="reelImgSource" class="input-custom" style="flex:1;">
+                    <option value="news">Usar imagen de la noticia</option>
+                    <option value="custom">Seleccionar imagen propia...</option>
+                  </select>
+                  <input type="file" id="reelCustomImgInput" accept="image/*" style="display:none;" />
+                  <button type="button" id="btnPickReelImg" class="btn-secondary" style="display:none; padding:8px 12px; font-size:12px; white-space:nowrap;">🖼️ Subir foto</button>
+                </div>
+                <div id="reelCustomImgName" style="font-size:11px; color:#7dd3fc; margin-top:4px;"></div>
+              </div>
+            </div>
+
+            <div id="reelOpinionBox" style="display:none; margin-bottom:14px;">
+              <label class="label" style="font-size:12px; color:#94a3b8; display:block; margin-bottom:4px;">Escribe tu comentario u opinión (se dividirá en las 5 escenas)</label>
+              <textarea id="reelOpinionText" class="textarea-custom" style="min-height:90px;" placeholder="Ej: La inteligencia artificial en 2027 ya no se medirá por pruebas piloto, sino por retorno financiero real..."></textarea>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:14px;">
+              <button type="button" id="btnAutoFillReel" class="btn-secondary" style="padding:8px 14px; font-size:12px; border-color:rgba(56,189,248,0.45); color:#7dd3fc;">
+                ✨ Auto-armar 5 escenas
+              </button>
+              <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:#cbd5e1; cursor:pointer;">
+                <input type="checkbox" id="reelUseProfile" checked style="accent-color:#38bdf8;" /> Foto @ERINCONM (portada y cierre)
+              </label>
+              <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:#cbd5e1; cursor:pointer;">
+                <input type="checkbox" id="reelUseMusic" checked style="accent-color:#38bdf8;" /> Música corporativa
+              </label>
+            </div>
+
+            <div id="reelSlidesEditor" style="display:grid; gap:8px; margin-bottom:14px;"></div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <button type="button" id="btnGenerateReel" class="btn-primary" style="background:linear-gradient(135deg,#0284c7,#2563eb); padding:10px 18px; font-size:13px;">
+                <i class="ri-film-line"></i> Generar Video Reel (9:16)
+              </button>
+              <a id="btnDownloadReel" href="#" download="reel_erinconm.webm" style="display:none; padding:10px 16px; border-radius:10px; background:#10b981; color:#052e16; font-weight:700; font-size:13px; text-decoration:none;">
+                ⬇️ Descargar Video Reel
+              </a>
+              <span id="reelStatusText" style="font-size:12px; color:#94a3b8;"></span>
+            </div>
+
+            <div id="reelPreviewWrap" style="display:none; margin-top:14px; text-align:center;">
+              <video id="reelPreviewVideo" controls playsinline style="max-height:420px; border-radius:14px; border:2px solid rgba(56,189,248,0.45); background:#000;"></video>
+            </div>
+          </div>
+        </div>
+
         <!-- Central de Redes Sociales (@itnewslat, @erinconm, LinkedIn & X) -->
         <div class="panel-card" style="border: 1px solid rgba(236, 72, 153, 0.35); background: linear-gradient(180deg, rgba(24, 24, 38, 0.95) 0%, rgba(17, 23, 34, 0.98) 100%);">
           <div class="panel-title" style="border-bottom-color: rgba(236, 72, 153, 0.2);">
@@ -5396,6 +5467,277 @@ ${currentBody.slice(0, 7000)}`;
       setCurrentDateTime();
       restoreDraft();
       checkAuth();
+    })();
+  </script>
+
+  <!-- Módulo Independiente: Generador de Reel Vertical (@ERINCONM) -->
+  <script>
+    (function() {
+      const toggle = document.getElementById('toggleReelStudio');
+      const body = document.getElementById('reelStudioBody');
+      const modeSelect = document.getElementById('reelModeSelect');
+      const imgSource = document.getElementById('reelImgSource');
+      const customImgInput = document.getElementById('reelCustomImgInput');
+      const btnPickImg = document.getElementById('btnPickReelImg');
+      const customImgName = document.getElementById('reelCustomImgName');
+      const opinionBox = document.getElementById('reelOpinionBox');
+      const opinionText = document.getElementById('reelOpinionText');
+      const slidesEditor = document.getElementById('reelSlidesEditor');
+      const btnAutoFill = document.getElementById('btnAutoFillReel');
+      const btnGenerate = document.getElementById('btnGenerateReel');
+      const btnDownload = document.getElementById('btnDownloadReel');
+      const statusText = document.getElementById('reelStatusText');
+      const previewWrap = document.getElementById('reelPreviewWrap');
+      const previewVideo = document.getElementById('reelPreviewVideo');
+      const chkProfile = document.getElementById('reelUseProfile');
+      const chkMusic = document.getElementById('reelUseMusic');
+
+      if (!toggle || !body) return;
+
+      let customImageDataUrl = '';
+      const defaultTags = ['ANÁLISIS @ERINCONM', 'CONTEXTO CLAVE', 'LO MÁS IMPORTANTE', 'VISIÓN EJECUTIVA', '@ERINCONM · ITNEWS.LAT'];
+
+      function buildSlidesInputs(items) {
+        slidesEditor.innerHTML = items.map((s, idx) => `
+          <div style="display:grid; grid-template-columns: 1fr 1.4fr; gap:8px; background:rgba(15,23,42,0.55); padding:8px 10px; border-radius:10px; border:1px solid rgba(148,163,184,0.16);">
+            <input type="text" class="input-custom reel-s-title" data-idx="${idx}" value="${(s.title || '').replace(/"/g, '&quot;')}" placeholder="Escena ${idx+1}: Titular corto" style="font-size:12px; padding:7px 9px;" />
+            <input type="text" class="input-custom reel-s-body" data-idx="${idx}" value="${(s.body || '').replace(/"/g, '&quot;')}" placeholder="Escena ${idx+1}: Texto breve" style="font-size:12px; padding:7px 9px;" />
+          </div>
+        `).join('');
+      }
+
+      function autoFillSlides() {
+        const mode = modeSelect.value;
+        if (mode === 'news') {
+          const title = (document.getElementById('postTitle')?.value || '').trim() || 'NOVEDAD TECNOLÓGICA EN LATINOAMÉRICA';
+          const raw = (document.getElementById('postContent')?.value || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+          const sentences = raw.split(/(?<=[.!?])\s+/).filter(s => s.length > 25);
+          buildSlidesInputs([
+            { title: title.toUpperCase().slice(0, 75), body: (sentences[0] || 'Análisis ejecutivo de la noticia destacada hoy en ITNEWS.LAT.').slice(0, 150) },
+            { title: '¿QUÉ ESTÁ PASANDO?', body: (sentences[1] || 'El ecosistema tecnológico regional continúa acelerando su transformación digital.').slice(0, 150) },
+            { title: 'EL DATO CLAVE', body: (sentences[2] || 'Las organizaciones que adoptan tecnología con estrategia lideran el mercado.').slice(0, 150) },
+            { title: 'IMPACTO PARA LAS EMPRESAS', body: (sentences[3] || 'Una señal clara para directivos y tomadores de decisiones en Latinoamérica.').slice(0, 150) },
+            { title: '¿CUÁL ES TU OPINIÓN?', body: 'Déjame tu comentario y lee la noticia completa en itnews.lat y itnews.lat/app' }
+          ]);
+        } else {
+          const op = (opinionText.value || '').trim();
+          const parts = op.split(/\n+|(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
+          buildSlidesInputs([
+            { title: (parts[0] || 'OPINIÓN @ERINCONM').toUpperCase().slice(0, 75), body: (parts[1] || 'Reflexión estratégica sobre tecnología y negocios en la región.').slice(0, 150) },
+            { title: 'EL CONTEXTO', body: (parts[2] || parts[0] || 'El cambio tecnológico exige criterio gerencial y visión de largo plazo.').slice(0, 150) },
+            { title: 'PUNTO CLAVE', body: (parts[3] || 'No se trata solo de herramientas, sino de resultados reales para el negocio.').slice(0, 150) },
+            { title: 'MI CONCLUSIÓN', body: (parts[4] || 'Las empresas que entienden esto hoy liderarán el mercado en 2027.').slice(0, 150) },
+            { title: '¿ESTÁS DE ACUERDO?', body: 'Te leo en los comentarios · Sígueme en @ERINCONM y en itnews.lat' }
+          ]);
+        }
+      }
+
+      toggle.addEventListener('change', () => {
+        body.style.display = toggle.checked ? 'block' : 'none';
+        if (toggle.checked && !slidesEditor.children.length) autoFillSlides();
+      });
+
+      modeSelect.addEventListener('change', () => {
+        const isOp = modeSelect.value === 'opinion';
+        opinionBox.style.display = isOp ? 'block' : 'none';
+        if (isOp) {
+          imgSource.value = 'custom';
+          btnPickImg.style.display = 'inline-block';
+        }
+        autoFillSlides();
+      });
+
+      imgSource.addEventListener('change', () => {
+        btnPickImg.style.display = imgSource.value === 'custom' ? 'inline-block' : 'none';
+      });
+
+      btnPickImg.addEventListener('click', () => customImgInput.click());
+      customImgInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        customImgName.textContent = 'Imagen seleccionada: ' + file.name;
+        const reader = new FileReader();
+        reader.onload = (ev) => { customImageDataUrl = ev.target.result; };
+        reader.readAsDataURL(file);
+      });
+
+      btnAutoFill.addEventListener('click', autoFillSlides);
+
+      function loadImageSafe(src) {
+        return new Promise((resolve) => {
+          if (!src) return resolve(null);
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = src;
+        });
+      }
+
+      function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+        const words = String(text || '').split(/\s+/);
+        let line = '';
+        let lines = 0;
+        for (let i = 0; i < words.length; i++) {
+          const test = line ? line + ' ' + words[i] : words[i];
+          if (ctx.measureText(test).width > maxWidth && line) {
+            ctx.fillText(line, x, y + lines * lineHeight);
+            line = words[i];
+            lines++;
+            if (lines >= maxLines) return;
+          } else {
+            line = test;
+          }
+        }
+        if (line && lines < maxLines) ctx.fillText(line, x, y + lines * lineHeight);
+      }
+
+      function renderSlideToCanvas(ctx, slide, idx, total, profileImg, contentImg, useProfile) {
+        const W = 1080, H = 1920;
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, '#07143a');
+        grad.addColorStop(1, '#0e2461');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        const isPortraitSlide = (idx === 0 || idx === total - 1) && useProfile && profileImg;
+        let yText = 260;
+
+        if (isPortraitSlide) {
+          const size = 340, px = (W - size) / 2, py = 160;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(px + size / 2, py + size / 2, size / 2, 0, Math.PI * 2);
+          ctx.closePath();
+          ctx.clip();
+          ctx.drawImage(profileImg, px, py, size, size);
+          ctx.restore();
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.arc(px + size / 2, py + size / 2, size / 2, 0, Math.PI * 2);
+          ctx.stroke();
+          yText = 590;
+        } else if (contentImg) {
+          ctx.drawImage(contentImg, 90, 140, 900, 500);
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 5;
+          ctx.strokeRect(90, 140, 900, 500);
+          yText = 710;
+        } else {
+          ctx.fillStyle = '#38bdf8';
+          ctx.fillRect(90, 210, 140, 10);
+          yText = 280;
+        }
+
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = 'bold 30px "Segoe UI", Inter, sans-serif';
+        ctx.fillText(slide.tag, 90, yText);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 54px "Segoe UI", Inter, sans-serif';
+        drawWrappedText(ctx, slide.title, 90, yText + 75, 900, 68, 5);
+
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(90, yText + 430, 900, 3);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '400 36px "Segoe UI", Inter, sans-serif';
+        drawWrappedText(ctx, slide.body, 90, yText + 495, 900, 50, 6);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.16)';
+        ctx.fillRect(90, 1660, 900, 10);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(90, 1660, Math.round(900 * ((idx + 1) / total)), 10);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 28px "Segoe UI", Inter, sans-serif';
+        ctx.fillText('@ERINCONM  •  ITNEWS.LAT', 90, 1725);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillText(`0${idx + 1} / 0${total}`, 870, 1725);
+      }
+
+      btnGenerate.addEventListener('click', async () => {
+        const titles = Array.from(document.querySelectorAll('.reel-s-title')).map(el => el.value.trim());
+        const bodies = Array.from(document.querySelectorAll('.reel-s-body')).map(el => el.value.trim());
+        const slides = defaultTags.map((tag, i) => ({ tag, title: titles[i] || tag, body: bodies[i] || '' }));
+
+        btnGenerate.disabled = true;
+        btnDownload.style.display = 'none';
+        previewWrap.style.display = 'none';
+        statusText.textContent = 'Cargando imágenes y preparando render 1080×1920...';
+
+        try {
+          const newsImgUrl = (document.getElementById('imgDetail')?.value || document.getElementById('imgThumb')?.value || '').trim();
+          const chosenContentSrc = (imgSource.value === 'custom' && customImageDataUrl) ? customImageDataUrl : newsImgUrl;
+
+          const [profileImg, contentImg] = await Promise.all([
+            chkProfile.checked ? loadImageSafe('assets/perfil_erinconm.jpg') : Promise.resolve(null),
+            loadImageSafe(chosenContentSrc)
+          ]);
+
+          const canvas = document.createElement('canvas');
+          canvas.width = 1080;
+          canvas.height = 1920;
+          const ctx = canvas.getContext('2d');
+
+          const stream = canvas.captureStream(30);
+          let audioCtx = null;
+          let audioEl = null;
+
+          if (chkMusic.checked) {
+            try {
+              audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+              audioEl = new Audio('assets/musica_corporativa.mp3');
+              audioEl.crossOrigin = 'anonymous';
+              const srcNode = audioCtx.createMediaElementSource(audioEl);
+              const dest = audioCtx.createMediaStreamDestination();
+              srcNode.connect(dest);
+              dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+              await audioEl.play();
+            } catch (audErr) {
+              console.warn('No se pudo mezclar música:', audErr);
+            }
+          }
+
+          const mime = MediaRecorder.isTypeSupported('video/mp4;codecs=avc1')
+            ? 'video/mp4;codecs=avc1'
+            : (MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? 'video/webm;codecs=vp9,opus' : 'video/webm');
+          const ext = mime.includes('mp4') ? 'mp4' : 'webm';
+          const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3500000 });
+          const chunks = [];
+          recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+
+          const donePromise = new Promise((resolve) => {
+            recorder.onstop = () => resolve(new Blob(chunks, { type: mime }));
+          });
+
+          recorder.start();
+          const secPerSlide = 4;
+          for (let i = 0; i < slides.length; i++) {
+            statusText.textContent = `Grabando escena ${i + 1} de ${slides.length}... (${Math.round(((i + 1) / slides.length) * 100)}%)`;
+            renderSlideToCanvas(ctx, slides[i], i, slides.length, profileImg, contentImg, chkProfile.checked);
+            await new Promise(r => setTimeout(r, secPerSlide * 1000));
+          }
+
+          recorder.stop();
+          if (audioEl) { audioEl.pause(); audioEl.currentTime = 0; }
+          if (audioCtx) { try { await audioCtx.close(); } catch (_) {} }
+
+          const blob = await donePromise;
+          const url = URL.createObjectURL(blob);
+          previewVideo.src = url;
+          previewWrap.style.display = 'block';
+          btnDownload.href = url;
+          btnDownload.download = `reel_erinconm_${new Date().toISOString().slice(0, 10)}.${ext}`;
+          btnDownload.style.display = 'inline-block';
+          statusText.textContent = `✅ Video listo (${(blob.size / 1024 / 1024).toFixed(2)} MB).`;
+        } catch (err) {
+          statusText.textContent = 'Error generando el video: ' + err.message;
+        } finally {
+          btnGenerate.disabled = false;
+        }
+      });
     })();
   </script>
 </body>
