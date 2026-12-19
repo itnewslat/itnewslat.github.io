@@ -4018,6 +4018,7 @@ ${currentBody.slice(0, 7000)}`;
         setCurrentDateTime();
         updateSlug();
         updateImagePreview();
+        if (typeof window.resetReelStudio === 'function') window.resetReelStudio();
         showToast('Formulario restablecido para una nueva nota', 'success');
       }
 
@@ -5495,7 +5496,33 @@ ${currentBody.slice(0, 7000)}`;
       if (!toggle || !body) return;
 
       let customImageDataUrl = '';
+      let lastReelObjectUrl = '';
       const defaultTags = ['ANÁLISIS @ERINCONM', 'CONTEXTO CLAVE', 'LO MÁS IMPORTANTE', 'VISIÓN EJECUTIVA', '@ERINCONM · ITNEWS.LAT'];
+
+      window.resetReelStudio = function() {
+        if (lastReelObjectUrl) {
+          try { URL.revokeObjectURL(lastReelObjectUrl); } catch (_) {}
+          lastReelObjectUrl = '';
+        }
+        previewVideo.pause();
+        previewVideo.removeAttribute('src');
+        previewVideo.load();
+        previewWrap.style.display = 'none';
+        btnDownload.style.display = 'none';
+        btnDownload.href = '#';
+        statusText.textContent = '';
+        slidesEditor.innerHTML = '';
+        opinionText.value = '';
+        customImageDataUrl = '';
+        customImgInput.value = '';
+        customImgName.textContent = '';
+        modeSelect.value = 'news';
+        imgSource.value = 'news';
+        opinionBox.style.display = 'none';
+        btnPickImg.style.display = 'none';
+        toggle.checked = false;
+        body.style.display = 'none';
+      };
 
       function buildSlidesInputs(items) {
         slidesEditor.innerHTML = items.map((s, idx) => `
@@ -5725,7 +5752,11 @@ ${currentBody.slice(0, 7000)}`;
           if (audioCtx) { try { await audioCtx.close(); } catch (_) {} }
 
           const blob = await donePromise;
+          if (lastReelObjectUrl) {
+            try { URL.revokeObjectURL(lastReelObjectUrl); } catch (_) {}
+          }
           const url = URL.createObjectURL(blob);
+          lastReelObjectUrl = url;
           previewVideo.src = url;
           previewWrap.style.display = 'block';
           btnDownload.href = url;
