@@ -5533,6 +5533,18 @@ ${currentBody.slice(0, 7000)}`;
         `).join('');
       }
 
+      function smartTrim(text, maxLen) {
+        const clean = String(text || '').replace(/\s+/g, ' ').trim();
+        if (clean.length <= maxLen) return clean;
+        // Buscar último punto final dentro del rango razonable
+        const cut = clean.slice(0, maxLen + 40);
+        const lastDot = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+        if (lastDot > maxLen * 0.55) return cut.slice(0, lastDot + 1).trim();
+        // Si es una sola oración muy larga, cortar en espacio completo sin partir palabras
+        const lastSpace = clean.lastIndexOf(' ', maxLen);
+        return (lastSpace > 40 ? clean.slice(0, lastSpace) : clean.slice(0, maxLen)).replace(/[,;:\-]+$/, '') + '…';
+      }
+
       function autoFillSlides() {
         const mode = modeSelect.value;
         if (mode === 'news') {
@@ -5540,20 +5552,20 @@ ${currentBody.slice(0, 7000)}`;
           const raw = (document.getElementById('postContent')?.value || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
           const sentences = raw.split(/(?<=[.!?])\s+/).filter(s => s.length > 25);
           buildSlidesInputs([
-            { title: title.toUpperCase().slice(0, 75), body: (sentences[0] || 'Análisis ejecutivo de la noticia destacada hoy en ITNEWS.LAT.').slice(0, 150) },
-            { title: '¿QUÉ ESTÁ PASANDO?', body: (sentences[1] || 'El ecosistema tecnológico regional continúa acelerando su transformación digital.').slice(0, 150) },
-            { title: 'EL DATO CLAVE', body: (sentences[2] || 'Las organizaciones que adoptan tecnología con estrategia lideran el mercado.').slice(0, 150) },
-            { title: 'IMPACTO PARA LAS EMPRESAS', body: (sentences[3] || 'Una señal clara para directivos y tomadores de decisiones en Latinoamérica.').slice(0, 150) },
+            { title: title.toUpperCase(), body: smartTrim(sentences[0] || 'Análisis ejecutivo de la noticia destacada hoy en ITNEWS.LAT.', 240) },
+            { title: '¿QUÉ ESTÁ PASANDO?', body: smartTrim(sentences[1] || 'El ecosistema tecnológico regional continúa acelerando su transformación digital.', 240) },
+            { title: 'EL DATO CLAVE', body: smartTrim(sentences[2] || 'Las organizaciones que adoptan tecnología con estrategia lideran el mercado.', 240) },
+            { title: 'IMPACTO PARA LAS EMPRESAS', body: smartTrim(sentences[3] || 'Una señal clara para directivos y tomadores de decisiones en Latinoamérica.', 240) },
             { title: '¿CUÁL ES TU OPINIÓN?', body: 'Déjame tu comentario y lee la noticia completa en itnews.lat y itnews.lat/app' }
           ]);
         } else {
           const op = (opinionText.value || '').trim();
           const parts = op.split(/\n+|(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
           buildSlidesInputs([
-            { title: (parts[0] || 'OPINIÓN @ERINCONM').toUpperCase().slice(0, 75), body: (parts[1] || 'Reflexión estratégica sobre tecnología y negocios en la región.').slice(0, 150) },
-            { title: 'EL CONTEXTO', body: (parts[2] || parts[0] || 'El cambio tecnológico exige criterio gerencial y visión de largo plazo.').slice(0, 150) },
-            { title: 'PUNTO CLAVE', body: (parts[3] || 'No se trata solo de herramientas, sino de resultados reales para el negocio.').slice(0, 150) },
-            { title: 'MI CONCLUSIÓN', body: (parts[4] || 'Las empresas que entienden esto hoy liderarán el mercado en 2027.').slice(0, 150) },
+            { title: (parts[0] || 'OPINIÓN @ERINCONM').toUpperCase(), body: smartTrim(parts[1] || 'Reflexión estratégica sobre tecnología y negocios en la región.', 240) },
+            { title: 'EL CONTEXTO', body: smartTrim(parts[2] || parts[0] || 'El cambio tecnológico exige criterio gerencial y visión de largo plazo.', 240) },
+            { title: 'PUNTO CLAVE', body: smartTrim(parts[3] || 'No se trata solo de herramientas, sino de resultados reales para el negocio.', 240) },
+            { title: 'MI CONCLUSIÓN', body: smartTrim(parts[4] || 'Las empresas que entienden esto hoy liderarán el mercado en 2027.', 240) },
             { title: '¿ESTÁS DE ACUERDO?', body: 'Te leo en los comentarios · Sígueme en @ERINCONM y en itnews.lat' }
           ]);
         }
@@ -5601,22 +5613,35 @@ ${currentBody.slice(0, 7000)}`;
         });
       }
 
-      function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
-        const words = String(text || '').split(/\s+/);
+      function getWrappedLines(ctx, text, maxWidth) {
+        const words = String(text || '').split(/\s+/).filter(Boolean);
+        const lines = [];
         let line = '';
-        let lines = 0;
         for (let i = 0; i < words.length; i++) {
           const test = line ? line + ' ' + words[i] : words[i];
           if (ctx.measureText(test).width > maxWidth && line) {
-            ctx.fillText(line, x, y + lines * lineHeight);
+            lines.push(line);
             line = words[i];
-            lines++;
-            if (lines >= maxLines) return;
           } else {
             line = test;
           }
         }
-        if (line && lines < maxLines) ctx.fillText(line, x, y + lines * lineHeight);
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      function drawAutoFitText(ctx, text, x, y, maxWidth, maxHeight, sizes, weight) {
+        for (let s = 0; s < sizes.length; s++) {
+          const fontSize = sizes[s];
+          const lineHeight = Math.round(fontSize * 1.28);
+          ctx.font = `${weight} ${fontSize}px "Segoe UI", Inter, sans-serif`;
+          const lines = getWrappedLines(ctx, text, maxWidth);
+          if (lines.length * lineHeight <= maxHeight || s === sizes.length - 1) {
+            lines.forEach((ln, idx) => ctx.fillText(ln, x, y + idx * lineHeight));
+            return y + lines.length * lineHeight;
+          }
+        }
+        return y;
       }
 
       function renderSlideToCanvas(ctx, slide, idx, total, profileImg, contentImg, useProfile) {
@@ -5628,10 +5653,10 @@ ${currentBody.slice(0, 7000)}`;
         ctx.fillRect(0, 0, W, H);
 
         const isPortraitSlide = (idx === 0 || idx === total - 1) && useProfile && profileImg;
-        let yText = 260;
+        let yText = 240;
 
         if (isPortraitSlide) {
-          const size = 340, px = (W - size) / 2, py = 160;
+          const size = 320, px = (W - size) / 2, py = 140;
           ctx.save();
           ctx.beginPath();
           ctx.arc(px + size / 2, py + size / 2, size / 2, 0, Math.PI * 2);
@@ -5644,33 +5669,34 @@ ${currentBody.slice(0, 7000)}`;
           ctx.beginPath();
           ctx.arc(px + size / 2, py + size / 2, size / 2, 0, Math.PI * 2);
           ctx.stroke();
-          yText = 590;
+          yText = 540;
         } else if (contentImg) {
-          ctx.drawImage(contentImg, 90, 140, 900, 500);
+          ctx.drawImage(contentImg, 90, 120, 900, 460);
           ctx.strokeStyle = '#38bdf8';
           ctx.lineWidth = 5;
-          ctx.strokeRect(90, 140, 900, 500);
-          yText = 710;
+          ctx.strokeRect(90, 120, 900, 460);
+          yText = 650;
         } else {
           ctx.fillStyle = '#38bdf8';
-          ctx.fillRect(90, 210, 140, 10);
-          yText = 280;
+          ctx.fillRect(90, 190, 140, 10);
+          yText = 260;
         }
 
         ctx.fillStyle = '#38bdf8';
-        ctx.font = 'bold 30px "Segoe UI", Inter, sans-serif';
+        ctx.font = 'bold 28px "Segoe UI", Inter, sans-serif';
         ctx.fillText(slide.tag, 90, yText);
 
         ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 54px "Segoe UI", Inter, sans-serif';
-        drawWrappedText(ctx, slide.title, 90, yText + 75, 900, 68, 5);
+        const afterTitleY = drawAutoFitText(ctx, slide.title, 90, yText + 68, 900, 340, [50, 44, 38, 34], 'bold');
 
+        const divY = afterTitleY + 18;
         ctx.fillStyle = '#38bdf8';
-        ctx.fillRect(90, yText + 430, 900, 3);
+        ctx.fillRect(90, divY, 900, 3);
 
+        const bodyStartY = divY + 56;
+        const availableBodyH = Math.max(240, 1610 - bodyStartY);
         ctx.fillStyle = '#cbd5e1';
-        ctx.font = '400 36px "Segoe UI", Inter, sans-serif';
-        drawWrappedText(ctx, slide.body, 90, yText + 495, 900, 50, 6);
+        drawAutoFitText(ctx, slide.body, 90, bodyStartY, 900, availableBodyH, [36, 32, 28, 25, 22], '400');
 
         ctx.fillStyle = 'rgba(255,255,255,0.16)';
         ctx.fillRect(90, 1660, 900, 10);
