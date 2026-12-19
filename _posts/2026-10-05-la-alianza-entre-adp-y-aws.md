@@ -12,16 +12,21 @@ image: >-
 detail-image: >-
   https://raw.githubusercontent.com/itnewslat/assets/refs/heads/master/img/1024x680/CheckHand-IA-g.jpg
 categories:
-    - Venezuela
     - Chile
+    - Venezuela
 tags:
   - Transformación Digital
 week: '41'
+takeaways:
+  - "Esta colaboración permitirá ofrecer capacidades avanzadas de prevención del fraude a los comercios que realizan transacciones a través de la plataforma de FreedomPay."
+  - "Gracias a la integración entre ambas compañías, los comercios que utilizan FreedomPay ahora pueden aprobar más transacciones de clientes legítimos y detener a los actores fraudulentos antes de que afecten sus ingresos."
+  - "Tan solo en 2025, Accertify procesó más de 10,000 millones de transacciones, que representaron un volumen comercial superior a un billón de dólares."
+mentions: "@amazonwebservices"
 ---
-### busca aplicar IA y servicios cloud a procesos de RR.HH. y nómina
+## Busca aplicar IA y servicios cloud a procesos de RR.HH. y nómina
 
 - La ampliación de la alianza estratégica combina los 77 años de experiencia de ADP en recursos humanos, nómina y cumplimiento normativo con las capacidades de nube e inteligencia artificial de AWS, para ayudar a sus clientes a afrontar la creciente complejidad de la gestión de la fuerza laboral en la era de la IA.
-
+ 
 Amazon Web Services (AWS), una compañía de Amazon.com, y ADP, líder global en soluciones de recursos humanos y nómina, anunciaron hoy la ampliación de su alianza estratégica. El acuerdo consolida a AWS como proveedor estratégico de servicios de nube de ADP y permitirá continuar impulsando la transformación de la compañía mediante inteligencia artificial, así como la innovación en soluciones de IA generativa y agéntica para sus más de 1,1 millones de clientes en 140 países y territorios.
 
 “ADP está marcando un nuevo estándar sobre cómo la inteligencia artificial puede transformar la gestión del capital humano a escala global”, afirmó Scott Liska, vicepresidente de AWS. “Al combinar la amplia experiencia de ADP en nómina y recursos humanos con las capacidades integrales de AWS en inteligencia artificial y nube, esta alianza ofrece a las empresas una manera más inteligente y eficiente de gestionar a sus colaboradores y coordinar el trabajo a lo largo de todo el ciclo de vida del empleado”.
