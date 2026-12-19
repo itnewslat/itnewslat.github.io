@@ -1493,11 +1493,16 @@ Puedes usar el botón '✨ Auto-Formatear Nota' después de pegar desde Word, PD
               <button type="button" id="btnAutoFillReel" class="btn-secondary" style="padding:8px 14px; font-size:12px; border-color:rgba(56,189,248,0.45); color:#7dd3fc;">
                 ✨ Auto-armar 5 escenas
               </button>
+              <select id="reelPaceSelect" class="input-custom" style="font-size:12px; padding:7px 10px; width:auto;">
+                <option value="slow">🐢 Lectura pausada (2.5 pal/s + 1.5s)</option>
+                <option value="fast">⚡ Ritmo ágil redes (3.0 pal/s + 1.2s)</option>
+              </select>
+              <span id="reelTotalDurationBadge" style="font-size:12px; padding:5px 10px; border-radius:999px; background:rgba(56,189,248,0.14); color:#7dd3fc; font-weight:700;">⏱️ Total: 0s</span>
               <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:#cbd5e1; cursor:pointer;">
-                <input type="checkbox" id="reelUseProfile" checked style="accent-color:#38bdf8;" /> Foto @ERINCONM (portada y cierre)
+                <input type="checkbox" id="reelUseProfile" checked style="accent-color:#38bdf8;" /> Foto @ERINCONM
               </label>
               <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:#cbd5e1; cursor:pointer;">
-                <input type="checkbox" id="reelUseMusic" checked style="accent-color:#38bdf8;" /> Música corporativa
+                <input type="checkbox" id="reelUseMusic" checked style="accent-color:#38bdf8;" /> Música
               </label>
             </div>
 
@@ -5492,8 +5497,31 @@ ${currentBody.slice(0, 7000)}`;
       const previewVideo = document.getElementById('reelPreviewVideo');
       const chkProfile = document.getElementById('reelUseProfile');
       const chkMusic = document.getElementById('reelUseMusic');
+      const paceSelect = document.getElementById('reelPaceSelect');
+      const totalDurBadge = document.getElementById('reelTotalDurationBadge');
 
       if (!toggle || !body) return;
+
+      function calcSlideSeconds(title, text) {
+        const words = (String(title || '') + ' ' + String(text || '')).trim().split(/\s+/).filter(Boolean).length;
+        const isFast = paceSelect && paceSelect.value === 'fast';
+        const wps = isFast ? 3.0 : 2.5;
+        const margin = isFast ? 1.2 : 1.5;
+        return Math.max(3.5, Math.round(((words / wps) + margin) * 10) / 10);
+      }
+
+      function updateReelDurationsUI() {
+        const titles = Array.from(document.querySelectorAll('.reel-s-title'));
+        const bodies = Array.from(document.querySelectorAll('.reel-s-body'));
+        const badges = Array.from(document.querySelectorAll('.reel-s-dur'));
+        let total = 0;
+        titles.forEach((tEl, i) => {
+          const sec = calcSlideSeconds(tEl.value, bodies[i]?.value || '');
+          total += sec;
+          if (badges[i]) badges[i].textContent = `⏱️ ${sec.toFixed(1)}s`;
+        });
+        if (totalDurBadge) totalDurBadge.textContent = `⏱️ Total: ${total.toFixed(1)}s`;
+      }
 
       let customImageDataUrl = '';
       let lastReelObjectUrl = '';
@@ -5526,12 +5554,16 @@ ${currentBody.slice(0, 7000)}`;
 
       function buildSlidesInputs(items) {
         slidesEditor.innerHTML = items.map((s, idx) => `
-          <div style="display:grid; grid-template-columns: 1fr 1.4fr; gap:8px; background:rgba(15,23,42,0.55); padding:8px 10px; border-radius:10px; border:1px solid rgba(148,163,184,0.16);">
+          <div style="display:grid; grid-template-columns: 1fr 1.4fr 68px; gap:8px; align-items:center; background:rgba(15,23,42,0.55); padding:8px 10px; border-radius:10px; border:1px solid rgba(148,163,184,0.16);">
             <input type="text" class="input-custom reel-s-title" data-idx="${idx}" value="${(s.title || '').replace(/"/g, '&quot;')}" placeholder="Escena ${idx+1}: Titular corto" style="font-size:12px; padding:7px 9px;" />
             <input type="text" class="input-custom reel-s-body" data-idx="${idx}" value="${(s.body || '').replace(/"/g, '&quot;')}" placeholder="Escena ${idx+1}: Texto breve" style="font-size:12px; padding:7px 9px;" />
+            <span class="reel-s-dur" style="font-size:11px; color:#7dd3fc; font-weight:700; text-align:right; white-space:nowrap;">⏱️ 4.0s</span>
           </div>
         `).join('');
+        slidesEditor.querySelectorAll('input').forEach(inp => inp.addEventListener('input', updateReelDurationsUI));
+        updateReelDurationsUI();
       }
+      if (paceSelect) paceSelect.addEventListener('change', updateReelDurationsUI);
 
       function smartTrim(text, maxLen) {
         const clean = String(text || '').replace(/\s+/g, ' ').trim();
@@ -5766,11 +5798,11 @@ ${currentBody.slice(0, 7000)}`;
           });
 
           recorder.start();
-          const secPerSlide = 4;
           for (let i = 0; i < slides.length; i++) {
-            statusText.textContent = `Grabando escena ${i + 1} de ${slides.length}... (${Math.round(((i + 1) / slides.length) * 100)}%)`;
+            const secForSlide = calcSlideSeconds(slides[i].title, slides[i].body);
+            statusText.textContent = `Grabando escena ${i + 1} de ${slides.length} (${secForSlide.toFixed(1)}s)...`;
             renderSlideToCanvas(ctx, slides[i], i, slides.length, profileImg, contentImg, chkProfile.checked);
-            await new Promise(r => setTimeout(r, secPerSlide * 1000));
+            await new Promise(r => setTimeout(r, Math.round(secForSlide * 1000)));
           }
 
           recorder.stop();
