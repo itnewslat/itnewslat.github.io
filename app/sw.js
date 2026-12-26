@@ -1,5 +1,5 @@
 // Service Worker ligero para ITNEWS Express PWA
-const CACHE_NAME = 'itnews-pwa-v11';
+const CACHE_NAME = 'itnews-pwa-v12';
 const STATIC_ASSETS = [
   '/app/',
   '/app/index.html',
