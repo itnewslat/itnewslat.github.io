@@ -1,0 +1,42 @@
+{% assign alvy = site.data.asi_lo_veo_yo %}
+{% if alvy and alvy.visible != false %}
+<section id="asi-lo-veo-yo-section" style="padding: 28px 0 18px; background: #f8fafc; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;">
+  <div class="container">
+    <div style="background: #07143a; border-radius: 18px; overflow: hidden; box-shadow: 0 16px 40px rgba(7,20,58,0.16); border: 1.5px solid rgba(56,189,248,0.35);">
+      <!-- Banner Grande ASÍ LO VEO YO -->
+      <div style="position: relative; width: 100%; overflow: hidden; background: #050c24;">
+        <img src="/assets/imagenes/asi-lo-veo-yo-banner.jpg" alt="ASÍ LO VEO YO — Artículo de Opinión por EDGAR RINCON" style="width: 100%; max-height: 360px; object-fit: cover; object-position: center 22%; display: block;" loading="lazy" />
+      </div>
+      <!-- Contenido del Artículo de Opinión -->
+      <div style="padding: 24px 28px; color: #ffffff; background: linear-gradient(135deg, #07143a 0%, #0e2461 100%);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <span style="display:inline-block; padding:4px 12px; border-radius:999px; background:rgba(56,189,248,0.16); border:1px solid rgba(56,189,248,0.5); color:#7dd3fc; font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">
+            Artículo de Opinión · Por EDGAR RINCON
+          </span>
+          <span style="font-size:13px; color:#94a3b8;">{{ alvy.fecha }}</span>
+        </div>
+        <h2 style="color:#ffffff; font-size:clamp(1.3rem, 2.5vw, 1.85rem); font-weight:800; line-height:1.22; margin:0 0 10px 0;">
+          {{ alvy.titulo }}
+        </h2>
+        <p style="color:#cbd5e1; font-size:1rem; line-height:1.6; margin:0 0 16px 0;">
+          {{ alvy.resumen }}
+        </p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+          {% if alvy.enlace and alvy.enlace != "" %}
+            <a href="{{ alvy.enlace }}" style="display:inline-flex; align-items:center; gap:6px; padding:10px 20px; border-radius:999px; background:#38bdf8; color:#050c24; font-weight:800; font-size:14px; text-decoration:none;">
+              Leer artículo completo &rarr;
+            </a>
+          {% else %}
+            <button type="button" onclick="var b=document.getElementById('alvyFullBody'); b.style.display=(b.style.display==='none'?'block':'none'); this.textContent=(b.style.display==='none'?'Leer columna completa →':'Ocultar columna');" style="display:inline-flex; align-items:center; gap:6px; padding:10px 20px; border-radius:999px; background:#38bdf8; color:#050c24; font-weight:800; font-size:14px; border:none; cursor:pointer;">
+              Leer columna completa &rarr;
+            </button>
+          {% endif %}
+        </div>
+        <div id="alvyFullBody" style="display:none; margin-top:18px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.16); color:#e2e8f0; font-size:1rem; line-height:1.75; white-space:pre-line;">
+          {{ alvy.contenido }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}

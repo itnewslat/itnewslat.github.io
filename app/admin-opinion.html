@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Editor — ASÍ LO VEO YO | ITNEWS.LAT</title>
+  <style>
+    :root { --bg:#07143a; --card:#0f172a; --border:rgba(56,189,248,0.25); --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Segoe UI', system-ui, sans-serif; background:linear-gradient(150deg,#050c24,#0e2461); color:var(--text); min-height:100vh; padding:22px 14px; }
+    .wrap { max-width:900px; margin:0 auto; }
+    .card { background:rgba(15,23,42,0.92); border:1px solid var(--border); border-radius:18px; padding:24px; box-shadow:0 20px 50px rgba(0,0,0,0.4); margin-bottom:18px; }
+    h1 { font-size:1.35rem; color:var(--accent); margin-bottom:4px; }
+    .sub { font-size:0.88rem; color:var(--muted); margin-bottom:16px; }
+    .lbl { display:block; font-size:0.82rem; font-weight:700; color:#cbd5e1; margin:12px 0 6px; }
+    input, textarea { width:100%; padding:11px 13px; border-radius:10px; border:1px solid rgba(148,163,184,0.28); background:#0b1120; color:#fff; font-family:inherit; font-size:0.95rem; }
+    input:focus, textarea:focus { outline:none; border-color:var(--accent); }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media (max-width:640px) { .row { grid-template-columns:1fr; } }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 20px; border-radius:12px; border:none; font-weight:700; font-size:0.95rem; cursor:pointer; }
+    .btn-primary { background:linear-gradient(135deg,#0284c7,#2563eb); color:#fff; }
+    .btn-ghost { background:#1e293b; color:#e2e8f0; border:1px solid rgba(148,163,184,0.25); text-decoration:none; font-size:0.84rem; padding:8px 14px; }
+    .status { margin-top:12px; padding:12px 14px; border-radius:10px; font-size:0.9rem; display:none; }
+    .status.ok { display:block; background:rgba(34,197,94,0.16); color:#4ade80; border:1px solid rgba(34,197,94,0.4); }
+    .status.err { display:block; background:rgba(239,68,68,0.16); color:#f87171; border:1px solid rgba(239,68,68,0.4); }
+    .banner-prev { width:100%; max-height:240px; object-fit:cover; object-position:center 22%; border-radius:12px; border:1px solid var(--border); margin-bottom:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <h1>✍️ Panel Editor — «ASÍ LO VEO YO»</h1>
+          <div class="sub">Artículo de Opinión por EDGAR RINCON · Visible en los 8 países de ITNEWS.LAT</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <a href="admin-posts.html" class="btn btn-ghost">← Panel de Notas</a>
+          <a href="https://itnews.lat/Venezuela/" target="_blank" class="btn btn-ghost">Ver en Vivo</a>
+        </div>
+      </div>
+
+      <img src="/assets/imagenes/asi-lo-veo-yo-banner.jpg" alt="Banner ASÍ LO VEO YO" class="banner-prev" />
+
+      <label class="lbl">Token de GitHub (se toma automáticamente si ya lo guardaste en el Panel de Notas)</label>
+      <div style="display:flex; gap:8px;">
+        <input type="password" id="ghToken" placeholder="ghp_..." />
+        <button type="button" class="btn btn-ghost" id="btnLoadCurrent">🔄 Cargar actual</button>
+      </div>
+
+      <div style="margin-top:14px;">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:700; color:#7dd3fc;">
+          <input type="checkbox" id="fVisible" checked style="width:18px; height:18px; accent-color:#38bdf8;" />
+          Mostrar la sección «ASÍ LO VEO YO» en los 8 países
+        </label>
+      </div>
+
+      <div class="row">
+        <div>
+          <label class="lbl">Fecha publicada</label>
+          <input id="fFecha" placeholder="Ej. 29 de diciembre de 2026" />
+        </div>
+        <div>
+          <label class="lbl">Enlace opcional (si quieres llevar a una nota publicada)</label>
+          <input id="fEnlace" placeholder="Dejar vacío para leer la columna aquí mismo" />
+        </div>
+      </div>
+
+      <label class="lbl">Titular del Artículo de Opinión *</label>
+      <input id="fTitulo" placeholder="Escribe el titular de tu columna..." />
+
+      <label class="lbl">Resumen / Extracto (visible debajo del banner) *</label>
+      <textarea id="fResumen" rows="3" placeholder="2 o 3 líneas que enganchen al lector..."></textarea>
+
+      <label class="lbl">Texto completo de la columna (cuando pulsen «Leer columna completa»)</label>
+      <textarea id="fContenido" rows="8" placeholder="Escribe aquí tu artículo de opinión completo..."></textarea>
+
+      <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="btnSave" style="flex:1;">💾 Publicar en los 8 países (GitHub)</button>
+      </div>
+      <div id="statusBox" class="status"></div>
+    </div>
+  </div>
+
+  <script>
+    const REPO = 'itnewslat/itnewslat.github.io';
+    const FILE_PATH = '_data/asi_lo_veo_yo.json';
+    const $ = (id) => document.getElementById(id);
+    let currentSha = '';
+
+    // Reutilizar token guardado en admin-posts.html si existe
+    const savedTok = localStorage.getItem('itnews_gh_token') || localStorage.getItem('gh_token') || '';
+    if (savedTok) $('ghToken').value = savedTok;
+
+    function setStatus(msg, ok) {
+      const box = $('statusBox');
+      box.className = 'status ' + (ok ? 'ok' : 'err');
+      box.textContent = msg;
+    }
+
+    async function loadFromGitHub() {
+      const tok = $('ghToken').value.trim();
+      const headers = { 'Accept': 'application/vnd.github.v3+json' };
+      if (tok) headers['Authorization'] = 'token ' + tok;
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE_PATH}?t=${Date.now()}`, { headers });
+        if (!res.ok) throw new Error('No se pudo cargar (' + res.status + ')');
+        const data = await res.json();
+        currentSha = data.sha;
+        const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
+        const obj = JSON.parse(decoded);
+        $('fVisible').checked = obj.visible !== false;
+        $('fFecha').value = obj.fecha || '';
+        $('fTitulo').value = obj.titulo || '';
+        $('fResumen').value = obj.resumen || '';
+        $('fContenido').value = obj.contenido || '';
+        $('fEnlace').value = obj.enlace || '';
+        setStatus('✅ Datos actuales cargados desde GitHub.', true);
+      } catch (err) {
+        setStatus('Aviso al cargar: ' + err.message, false);
+      }
+    }
+
+    async function saveToGitHub() {
+      const tok = $('ghToken').value.trim();
+      if (!tok) { setStatus('Ingresa tu Token de GitHub para publicar los cambios.', false); return; }
+      localStorage.setItem('itnews_gh_token', tok);
+      const payload = {
+        visible: $('fVisible').checked,
+        fecha: $('fFecha').value.trim(),
+        titulo: $('fTitulo').value.trim(),
+        resumen: $('fResumen').value.trim(),
+        contenido: $('fContenido').value.trim(),
+        enlace: $('fEnlace').value.trim()
+      };
+      if (!payload.titulo) { setStatus('Escribe un titular para la columna.', false); return; }
+
+      $('btnSave').disabled = true;
+      $('btnSave').textContent = '⏳ Publicando en los 8 países...';
+      try {
+        // Obtener SHA actualizado por seguridad
+        const getRes = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE_PATH}`, {
+          headers: { 'Authorization': 'token ' + tok, 'Accept': 'application/vnd.github.v3+json' }
+        });
+        if (getRes.ok) {
+          const gData = await getRes.json();
+          currentSha = gData.sha;
+        }
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const contentB64 = btoa(unescape(encodeURIComponent(jsonStr)));
+        const putRes = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE_PATH}`, {
+          method: 'PUT',
+          headers: {
+            'Authorization': 'token ' + tok,
+            'Accept': 'application/vnd.github.v3+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            message: 'Actualizar columna ASÍ LO VEO YO: ' + payload.titulo,
+            content: contentB64,
+            sha: currentSha || undefined
+          })
+        });
+        if (!putRes.ok) {
+          const eData = await putRes.json().catch(() => ({}));
+          throw new Error(eData.message || 'HTTP ' + putRes.status);
+        }
+        const resData = await putRes.json();
+        currentSha = resData.content?.sha || currentSha;
+        setStatus('✅ ¡Publicado! En 1–2 minutos se actualizará «ASÍ LO VEO YO» en los 8 países de ITNEWS.LAT.', true);
+      } catch (err) {
+        setStatus('Error al publicar: ' + err.message, false);
+      } finally {
+        $('btnSave').disabled = false;
+        $('btnSave').textContent = '💾 Publicar en los 8 países (GitHub)';
+      }
+    }
+
+    $('btnLoadCurrent').addEventListener('click', loadFromGitHub);
+    $('btnSave').addEventListener('click', saveToGitHub);
+    loadFromGitHub();
+  </script>
+</body>
+</html>
