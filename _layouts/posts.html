@@ -28,5 +28,42 @@
     </div>
     {% include posts/footer.html %}
     {% include posts/js.html %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://itnews.lat{{ page.url }}"
+      },
+      "headline": {{ page.title | jsonify }},
+      "description": {{ page.excerpt | strip_html | strip_newlines | truncate: 160 | jsonify }},
+      "image": [{{ page.detail-image | default: page.image | default: "https://itnews.lat/assets/imagenes/logo_large_red.png" | strip | jsonify }}],
+      "datePublished": "{{ page.date | date_to_xmlschema }}",
+      "dateModified": "{{ page.date | date_to_xmlschema }}",
+      "inLanguage": "es-419",
+      "articleSection": {{ page.categories.first | default: "Tecnología" | jsonify }},
+      "keywords": {{ page.tags | join: ", " | jsonify }},
+      "author": {
+        "@type": "Person",
+        "name": "EDGAR RINCON",
+        "url": "https://itnews.lat/portafolio/",
+        "jobTitle": "Director y Editor General",
+        "sameAs": [
+          "https://www.instagram.com/erinconm/",
+          "https://itnews.lat/portafolio/"
+        ]
+      },
+      "publisher": {
+        "@type": "NewsMediaOrganization",
+        "name": "ITNEWS.LAT",
+        "url": "https://itnews.lat/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://itnews.lat/assets/imagenes/logo_large_red.png"
+        }
+      }
+    }
+    </script>
   </body>
 </html>

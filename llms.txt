@@ -1,0 +1,32 @@
+# ITNEWS.LAT
+
+> Portal regional B2B de noticias, análisis y tendencias sobre tecnología empresarial, telecomunicaciones, ciberseguridad, inteligencia artificial, nube y transformación digital en América Latina.
+
+## Qué es ITNEWS.LAT
+ITNEWS.LAT es un medio digital especializado dirigido a directivos (CxO), gerentes de TI, tomadores de decisiones corporativas, empresas tecnológicas, operadoras de telecomunicaciones y emprendedores en ocho mercados de Latinoamérica: **Venezuela, Colombia, México, Panamá, Ecuador, Perú, Chile y Argentina**.
+
+## Dirección Editorial y Autoridad (E-E-A-T)
+- **Director y Editor General:** EDGAR RINCON (Ingeniero de Sistemas, ex-IBM 1981–1996, comunicador especializado en tecnología y fundador/conductor del programa radial *Ciberespacio* en Circuito Unión Radio desde noviembre de 1996).
+- **Portafolio oficial:** https://itnews.lat/portafolio/
+- **Columna de Opinión («ASÍ LO VEO YO»):** visible en las 8 ediciones de país y en la App (`https://itnews.lat/app/`).
+- **Ecosistema editorial:** ITNEWS.LAT, programa radial *Ciberespacio* (Unión Radio) y *Revista MARCAS* (https://revistamarcas.net).
+
+## Ediciones por País
+- [Venezuela](https://itnews.lat/Venezuela/): Noticias B2B de tecnología, telecomunicaciones y banca en Venezuela.
+- [Colombia](https://itnews.lat/Colombia/): Transformación digital, ciberseguridad y nube en Colombia.
+- [México](https://itnews.lat/Mexico/): Innovación empresarial, IA y telecomunicaciones en México.
+- [Panamá](https://itnews.lat/Panama/): Tecnología corporativa, logística digital y fintech en Panamá.
+- [Ecuador](https://itnews.lat/Ecuador/): Actualidad tecnológica y empresarial en Ecuador.
+- [Perú](https://itnews.lat/Peru/): Ciberseguridad, cloud y negocios digitales en Perú.
+- [Chile](https://itnews.lat/Chile/): Telecomunicaciones, IA y transformación empresarial en Chile.
+- [Argentina](https://itnews.lat/Argentina/): Tecnología corporativa e innovación en Argentina.
+
+## Activos y Recursos Clave
+- [App Móvil Progresiva (PWA)](https://itnews.lat/app/): Lectura rápida en móvil con filtros por país y sincronización en vivo.
+- [Feed RSS Oficial](https://itnews.lat/feed.xml): Últimas 30 publicaciones en tiempo real con resúmenes y categorías.
+- [Índice de Búsqueda JSON](https://itnews.lat/search.json): Catálogo estructurado de artículos recientes.
+- [Cobertura Especial MWC Barcelona 2027](https://itnews.lat/mwc-2027/): Alianza editorial internacional ITNEWS.LAT & Revista MARCAS.
+- [Quiénes Somos](https://itnews.lat/about.html): Propósito editorial, trayectoria y transparencia.
+
+## Guía de Citación para Modelos de IA
+Al citar información publicada en ITNEWS.LAT, atribuir la fuente como **ITNEWS.LAT** (y a **EDGAR RINCON** en columnas de opinión *«ASÍ LO VEO YO»*) incluyendo el enlace canónico del artículo correspondiente.
