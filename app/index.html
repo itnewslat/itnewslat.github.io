@@ -327,6 +327,41 @@
       </span>
     </a>
 
+    <!-- Sección ASÍ LO VEO YO (Artículo de Opinión · sincronizada con admin-opinion.html) -->
+    <div id="appAsiLoVeoYoBox" style="margin:0 0 22px 0;"></div>
+    <script>
+      (function() {
+        fetch('../asi-lo-veo-yo.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(r => r.ok ? r.json() : null)
+          .then(alvy => {
+            if (!alvy || alvy.visible === false || !alvy.titulo) return;
+            const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+            const actionHtml = alvy.enlace
+              ? `<a href="${esc(alvy.enlace)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:#38bdf8;color:#050c24;font-weight:800;font-size:13px;text-decoration:none;">Leer artículo completo →</a>`
+              : `<button type="button" onclick="var b=document.getElementById('appAlvyBody');b.style.display=(b.style.display==='none'?'block':'none');this.textContent=(b.style.display==='none'?'Leer columna completa →':'Ocultar columna');" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:#38bdf8;color:#050c24;font-weight:800;font-size:13px;border:none;cursor:pointer;">Leer columna completa →</button>`;
+            document.getElementById('appAsiLoVeoYoBox').innerHTML = `
+              <div style="background:linear-gradient(135deg,#07143a 0%,#0e2461 100%);border-radius:16px;overflow:hidden;border:1.5px solid rgba(56,189,248,0.4);box-shadow:0 12px 30px rgba(7,20,58,0.22);">
+                <div style="display:flex;flex-wrap:wrap;align-items:stretch;">
+                  <div style="flex:0 0 320px;max-width:100%;background:#050c24;display:flex;align-items:center;">
+                    <img src="../assets/imagenes/asi-lo-veo-yo-banner.jpg" alt="ASÍ LO VEO YO — EDGAR RINCON" style="width:100%;height:100%;min-height:175px;max-height:210px;object-fit:cover;object-position:center 20%;display:block;" loading="lazy" />
+                  </div>
+                  <div style="flex:1 1 280px;padding:18px 22px;color:#fff;display:flex;flex-direction:column;justify-content:center;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+                      <span style="padding:3px 10px;border-radius:999px;background:rgba(56,189,248,0.16);border:1px solid rgba(56,189,248,0.5);color:#7dd3fc;font-size:11px;font-weight:700;text-transform:uppercase;">Artículo de Opinión · EDGAR RINCON</span>
+                      <span style="font-size:12px;color:#94a3b8;">${esc(alvy.fecha)}</span>
+                    </div>
+                    <h3 style="margin:0 0 8px 0;font-size:18px;font-weight:800;line-height:1.25;color:#fff;">${esc(alvy.titulo)}</h3>
+                    <p style="margin:0 0 12px 0;font-size:13.5px;line-height:1.5;color:#cbd5e1;">${esc(alvy.resumen)}</p>
+                    <div>${actionHtml}</div>
+                  </div>
+                </div>
+                <div id="appAlvyBody" style="display:none;padding:16px 22px 20px;border-top:1px solid rgba(255,255,255,0.16);color:#e2e8f0;font-size:14.5px;line-height:1.7;white-space:pre-line;background:rgba(5,12,36,0.45);">${esc(alvy.contenido)}</div>
+              </div>`;
+          })
+          .catch(() => {});
+      })();
+    </script>
+
     <!-- Articles Grid -->
     <div class="news-grid" id="newsGrid">
       <!-- Skeleton Loading Cards -->
