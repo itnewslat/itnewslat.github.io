@@ -23,20 +23,11 @@
             {{ alvy.resumen }}
           </p>
           <div>
-            {% if alvy.enlace and alvy.enlace != "" %}
-              <a href="{{ alvy.enlace }}" style="display:inline-flex; align-items:center; gap:6px; padding:8px 18px; border-radius:999px; background:#38bdf8; color:#050c24; font-weight:800; font-size:13px; text-decoration:none;">
-                Leer artículo completo &rarr;
-              </a>
-            {% else %}
-              <button type="button" onclick="var b=document.getElementById('alvyFullBody'); b.style.display=(b.style.display==='none'?'block':'none'); this.textContent=(b.style.display==='none'?'Leer columna completa →':'Ocultar columna');" style="display:inline-flex; align-items:center; gap:6px; padding:8px 18px; border-radius:999px; background:#38bdf8; color:#050c24; font-weight:800; font-size:13px; border:none; cursor:pointer;">
-                Leer columna completa &rarr;
-              </button>
-            {% endif %}
+            <a href="{% if alvy.enlace and alvy.enlace != '' %}{{ alvy.enlace }}{% else %}/asi-lo-veo-yo/{% endif %}" style="display:inline-flex; align-items:center; gap:6px; padding:8px 18px; border-radius:999px; background:#38bdf8; color:#050c24; font-weight:800; font-size:13px; text-decoration:none;">
+              Leer columna completa &rarr;
+            </a>
           </div>
         </div>
-      </div>
-      <div id="alvyFullBody" style="display:none; padding: 18px 24px 22px; border-top:1px solid rgba(255,255,255,0.16); color:#e2e8f0; font-size:0.98rem; line-height:1.75; white-space:pre-line; background:rgba(5,12,36,0.45);">
-        {{ alvy.contenido }}
       </div>
     </div>
   </div>

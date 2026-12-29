@@ -336,9 +336,8 @@
           .then(alvy => {
             if (!alvy || alvy.visible === false || !alvy.titulo) return;
             const esc = (s) => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-            const actionHtml = alvy.enlace
-              ? `<a href="${esc(alvy.enlace)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:#38bdf8;color:#050c24;font-weight:800;font-size:13px;text-decoration:none;">Leer artículo completo →</a>`
-              : `<button type="button" onclick="var b=document.getElementById('appAlvyBody');b.style.display=(b.style.display==='none'?'block':'none');this.textContent=(b.style.display==='none'?'Leer columna completa →':'Ocultar columna');" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:#38bdf8;color:#050c24;font-weight:800;font-size:13px;border:none;cursor:pointer;">Leer columna completa →</button>`;
+            const targetUrl = (alvy.enlace && alvy.enlace.trim()) ? alvy.enlace.trim() : '../asi-lo-veo-yo/';
+            const actionHtml = `<a href="${esc(targetUrl)}" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:#38bdf8;color:#050c24;font-weight:800;font-size:13px;text-decoration:none;">Leer columna completa →</a>`;
             document.getElementById('appAsiLoVeoYoBox').innerHTML = `
               <div style="background:linear-gradient(135deg,#07143a 0%,#0e2461 100%);border-radius:16px;overflow:hidden;border:1.5px solid rgba(56,189,248,0.4);box-shadow:0 12px 30px rgba(7,20,58,0.22);">
                 <div style="display:flex;flex-wrap:wrap;align-items:stretch;">
@@ -355,7 +354,6 @@
                     <div>${actionHtml}</div>
                   </div>
                 </div>
-                <div id="appAlvyBody" style="display:none;padding:16px 22px 20px;border-top:1px solid rgba(255,255,255,0.16);color:#e2e8f0;font-size:14.5px;line-height:1.7;white-space:pre-line;background:rgba(5,12,36,0.45);">${esc(alvy.contenido)}</div>
               </div>`;
           })
           .catch(() => {});

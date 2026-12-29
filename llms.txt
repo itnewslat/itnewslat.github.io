@@ -8,7 +8,7 @@ ITNEWS.LAT es un medio digital especializado dirigido a directivos (CxO), gerent
 ## Dirección Editorial y Autoridad (E-E-A-T)
 - **Director y Editor General:** EDGAR RINCON (Ingeniero de Sistemas, ex-IBM 1981–1996, comunicador especializado en tecnología y fundador/conductor del programa radial *Ciberespacio* en Circuito Unión Radio desde noviembre de 1996).
 - **Portafolio oficial:** https://itnews.lat/portafolio/
-- **Columna de Opinión («ASÍ LO VEO YO»):** visible en las 8 ediciones de país y en la App (`https://itnews.lat/app/`).
+- **Columna de Opinión («ASÍ LO VEO YO»):** https://itnews.lat/asi-lo-veo-yo/ (visible también en las 8 ediciones de país y en la App `https://itnews.lat/app/`).
 - **Ecosistema editorial:** ITNEWS.LAT, programa radial *Ciberespacio* (Unión Radio) y *Revista MARCAS* (https://revistamarcas.net).
 
 ## Ediciones por País

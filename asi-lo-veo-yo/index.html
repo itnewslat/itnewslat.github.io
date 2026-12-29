@@ -1,0 +1,128 @@
+---
+layout: null
+---
+{% assign alvy = site.data.asi_lo_veo_yo %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ alvy.titulo | default: "ASÍ LO VEO YO — Artículo de Opinión por EDGAR RINCON" }} | ITNEWS.LAT</title>
+  <meta name="description" content="{{ alvy.resumen | default: 'Columna de opinión tecnológica B2B por EDGAR RINCON en ITNEWS.LAT.' | strip_html | escape }}" />
+  <link rel="canonical" href="https://itnews.lat/asi-lo-veo-yo/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ITNEWS.LAT" />
+  <meta property="og:url" content="https://itnews.lat/asi-lo-veo-yo/" />
+  <meta property="og:title" content="ASÍ LO VEO YO: {{ alvy.titulo | escape }} | ITNEWS.LAT" />
+  <meta property="og:description" content="{{ alvy.resumen | strip_html | escape }}" />
+  <meta property="og:image" content="https://itnews.lat/assets/imagenes/asi-lo-veo-yo-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@ITNEWSLAT" />
+  <meta name="twitter:title" content="ASÍ LO VEO YO: {{ alvy.titulo | escape }}" />
+  <meta name="twitter:description" content="{{ alvy.resumen | strip_html | escape }}" />
+  <meta name="twitter:image" content="https://itnews.lat/assets/imagenes/asi-lo-veo-yo-banner.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "OpinionNewsArticle",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://itnews.lat/asi-lo-veo-yo/"
+    },
+    "headline": {{ alvy.titulo | jsonify }},
+    "alternativeHeadline": "ASÍ LO VEO YO — Artículo de Opinión",
+    "description": {{ alvy.resumen | jsonify }},
+    "image": ["https://itnews.lat/assets/imagenes/asi-lo-veo-yo-banner.jpg"],
+    "inLanguage": "es-419",
+    "articleSection": "Opinión",
+    "author": {
+      "@type": "Person",
+      "name": "EDGAR RINCON",
+      "url": "https://itnews.lat/portafolio/",
+      "jobTitle": "Director y Editor General",
+      "worksFor": {
+        "@type": "NewsMediaOrganization",
+        "name": "ITNEWS.LAT",
+        "url": "https://itnews.lat/"
+      },
+      "sameAs": [
+        "https://itnews.lat/portafolio/",
+        "https://www.instagram.com/erinconm/"
+      ]
+    },
+    "publisher": {
+      "@type": "NewsMediaOrganization",
+      "name": "ITNEWS.LAT",
+      "url": "https://itnews.lat/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://itnews.lat/assets/imagenes/logo_large_red.png"
+      }
+    }
+  }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: #f4f6fa; color: #0f172a; line-height: 1.75; }
+    h1, h2, h3 { font-family: 'Sora', system-ui, sans-serif; }
+    .topbar { background: #07143a; color: #fff; padding: 14px 0; border-bottom: 1px solid rgba(56,189,248,0.25); }
+    .container { width: min(900px, 92%); margin: 0 auto; }
+    .topbar-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .topbar a { color: #7dd3fc; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .article-card { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 16px 44px rgba(7,20,58,0.10); margin: 32px auto 48px; border: 1px solid #e2e8f0; }
+    .banner-img { width: 100%; max-height: 360px; object-fit: cover; object-position: center 20%; display: block; }
+    .article-body { padding: 36px 40px; }
+    .badge { display: inline-block; padding: 5px 14px; border-radius: 999px; background: #e0f2fe; color: #0369a1; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+    h1 { font-size: clamp(1.65rem, 3.4vw, 2.35rem); color: #07143a; line-height: 1.2; margin-bottom: 14px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.9rem; color: #475569; padding-bottom: 18px; margin-bottom: 22px; border-bottom: 1px solid #e2e8f0; }
+    .meta a { color: #1d63ed; font-weight: 700; text-decoration: none; }
+    .lead { font-size: 1.12rem; font-weight: 600; color: #1e293b; background: #f8fafc; border-left: 4px solid #1d63ed; padding: 16px 20px; border-radius: 0 12px 12px 0; margin-bottom: 24px; }
+    .content { font-size: 1.05rem; color: #1e293b; white-space: pre-line; }
+    .author-box { margin-top: 34px; padding: 22px; border-radius: 16px; background: linear-gradient(135deg, #07143a, #0e2461); color: #fff; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .author-box a { display: inline-block; margin-top: 8px; padding: 8px 16px; border-radius: 999px; background: #38bdf8; color: #050c24; font-weight: 800; font-size: 0.85rem; text-decoration: none; }
+    @media (max-width: 640px) { .article-body { padding: 24px 20px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="https://itnews.lat/">&larr; Volver a ITNEWS.LAT</a>
+      <div style="display:flex; gap:16px;">
+        <a href="https://itnews.lat/app/">App Móvil</a>
+        <a href="https://itnews.lat/portafolio/">Portafolio EDGAR RINCON</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="article-card">
+      <img src="/assets/imagenes/asi-lo-veo-yo-banner.jpg" alt="ASÍ LO VEO YO — Artículo de Opinión por EDGAR RINCON" class="banner-img" />
+      <div class="article-body">
+        <span class="badge">ASÍ LO VEO YO · Artículo de Opinión</span>
+        <h1>{{ alvy.titulo }}</h1>
+        <div class="meta">
+          <span>Por <a href="https://itnews.lat/portafolio/" rel="author">EDGAR RINCON</a></span>
+          <span>&middot;</span>
+          <span>{{ alvy.fecha }}</span>
+          <span>&middot;</span>
+          <span>ITNEWS.LAT</span>
+        </div>
+        <div class="lead">{{ alvy.resumen }}</div>
+        <div class="content">{{ alvy.contenido }}</div>
+
+        <div class="author-box">
+          <div style="flex:1; min-width:240px;">
+            <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:#7dd3fc; font-weight:700;">Sobre el autor</div>
+            <h2 style="font-size:1.2rem; margin:4px 0;">EDGAR RINCON</h2>
+            <p style="font-size:0.9rem; color:#cbd5e1;">Ingeniero de Sistemas, Director y Editor General de ITNEWS.LAT, Director de Revista MARCAS y conductor de Ciberespacio en Unión Radio desde 1996.</p>
+            <a href="https://itnews.lat/portafolio/">Ver Portafolio Oficial &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
