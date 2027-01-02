@@ -21,6 +21,9 @@ takeaways:
   - "De acuerdo con el estudio Compara Carreras 2026, del Instituto Mexicano para la Competitividad (IMCO), el 54% de los profesionistas ocupados en México trabaja fuera de su campo de estudio."
   - "Además, el IMCO señala que, entre 2020 y 2025, los ingresos promedio de los profesionistas mexicanos aumentaron 10% en términos reales, lo que refuerza la relevancia económica que mantiene la educación superior."
   - "Planear la siguiente inversión educativa: determinar si una certificación, especialización, idioma o posgrado puede contribuir a alcanzar los objetivos profesionales de 2027."
+mentions: "@Laudex"
+social-image: >-
+  https://raw.githubusercontent.com/itnewslat/assets/refs/heads/master/img/1024x680/el-54-de-los-profesionistas-mexicanos-no-trabaja-ig.jpg
 ---
 El cierre de año suele ser un momento para hacer un balance de los logros profesionales, evaluar nuevas oportunidades laborales y replantear los objetivos personales. Para muchos mexicanos, esta reflexión también implica reconocer que su trayectoria profesional ha tomado un rumbo distinto al que imaginaron cuando eligieron una carrera universitaria.
 
