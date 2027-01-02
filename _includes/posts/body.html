@@ -120,43 +120,22 @@
                 if (btn) { btn.disabled = true; btn.textContent = 'Enviando...'; }
 
                 var noteUrl = window.location.href;
-                var noteTitle = document.title || '';
                 var nowIso = new Date().toISOString();
 
-                var postToSheets = fetch('https://script.google.com/macros/s/AKfycbwDr5Z55vzDxwF_7QENtPpb6Yapbx_XoWQiBdPvaEcLEMM9a2wjiACymozyu59blL1_jQ/exec', {
-                  method: 'POST',
-                  mode: 'no-cors',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({
-                    nombre: 'Suscriptor Nota',
-                    apellido: '',
-                    empresa: '',
-                    email: email,
-                    pais: noteUrl,
-                    fecha: nowIso
-                  })
-                }).catch(function() {});
-
-                var postToEmail = fetch('https://formsubmit.co/ajax/edgar@itnews.lat', {
-                  method: 'POST',
-                  headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                  },
-                  body: JSON.stringify({
-                    _subject: 'Nueva suscripción al Boletín ITNEWS.LAT desde nota',
-                    _template: 'table',
-                    _captcha: 'false',
-                    Email: email,
-                    URL_Nota: noteUrl,
-                    Titulo_Nota: noteTitle,
-                    Fecha: nowIso,
-                    Origen: 'Formulario al pie de nota (ITNEWS.LAT)'
-                  })
-                }).catch(function() {});
-
                 try {
-                  await Promise.allSettled([postToSheets, postToEmail]);
+                  await fetch('https://script.google.com/macros/s/AKfycbwDr5Z55vzDxwF_7QENtPpb6Yapbx_XoWQiBdPvaEcLEMM9a2wjiACymozyu59blL1_jQ/exec', {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      nombre: 'Suscriptor Nota',
+                      apellido: '',
+                      empresa: '',
+                      email: email,
+                      pais: noteUrl,
+                      fecha: nowIso
+                    })
+                  });
                 } catch (err) {}
 
                 window.location.href = '/newsletter/gracias/';
