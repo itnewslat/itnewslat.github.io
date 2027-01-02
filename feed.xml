@@ -15,6 +15,25 @@ published: true
     <pubDate>{{ site.time | date_to_rfc822 }}</pubDate>
     <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
     <generator>Jekyll v{{ jekyll.version }}</generator>
+    {% assign alvy = site.data.asi_lo_veo_yo %}
+    {% if alvy and alvy.visible != false and alvy.titulo %}
+      <item>
+        <title>ASÍ LO VEO YO: {{ alvy.titulo | xml_escape }}</title>
+        <description>{{ alvy.resumen | default: alvy.contenido | xml_escape }}</description>
+        <content:encoded><![CDATA[<p>{{ alvy.resumen }}</p><p>{{ alvy.contenido | newline_to_br }}</p>]]></content:encoded>
+        <pubDate>{{ site.time | date_to_rfc822 }}</pubDate>
+        <link>https://itnews.lat/asi-lo-veo-yo/</link>
+        <guid isPermaLink="true">https://itnews.lat/asi-lo-veo-yo/</guid>
+        <enclosure url="https://itnews.lat/assets/imagenes/asi-lo-veo-yo-banner.jpg" type="image/jpeg" length="80000" />
+        <media:thumbnail url="https://itnews.lat/assets/imagenes/asi-lo-veo-yo-banner.jpg" width="1200" height="630" />
+        <media:content medium="image" url="https://itnews.lat/assets/imagenes/asi-lo-veo-yo-banner.jpg" type="image/jpeg" width="1200" height="630" />
+        <image>https://itnews.lat/assets/imagenes/asi-lo-veo-yo-banner.jpg</image>
+        <detailImage>https://itnews.lat/assets/imagenes/asi-lo-veo-yo-banner.jpg</detailImage>
+        <category>Opinión</category>
+        <category>Así lo veo yo</category>
+        <category>Latinoamérica</category>
+      </item>
+    {% endif %}
     {% for post in site.posts limit:30 %}
       {% assign small_image = post.image | default: 'https://raw.githubusercontent.com/itnewslat/assets/refs/heads/master/img/540x320/itnewslat-p.jpg' %}
       {% assign big_image = post.detail-image | default: post.image | default: 'https://raw.githubusercontent.com/itnewslat/assets/refs/heads/master/img/1024x680/itnewslat-g.jpg' %}

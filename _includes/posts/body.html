@@ -11,7 +11,7 @@
       </h1>
 
       <!-- Author Byline & E-E-A-T Credibility Indicator -->
-      {% assign authorName = page.author | default: "Edgar C. Rincón M." %}
+      {% assign authorName = page.author | default: "EDGAR RINCON" %}
       <div class="article-byline-bar">
         <span class="byline-author">
           <i class="fas fa-user-edit"></i> Por <a href="/about.html" rel="author" class="author-link">{{ authorName }}</a>
@@ -29,7 +29,7 @@
       <!--Main content of post-->
       <div class="blog-content">
         <div class="blog-media">
-          <img src="{{ page.detail-image | default: page.image }}" alt="{{ page.title }}" class="img-fluid" />
+          <img src="{{ page.detail-image | default: page.image }}" alt="{{ page.title | escape }}" class="img-fluid" fetchpriority="high" decoding="async" />
         </div>
 
         <!-- Social Share Bar (Top compact under image) -->
@@ -72,7 +72,7 @@
         <!-- E-E-A-T Author Card -->
         <div class="author-bio-card">
           <div class="author-avatar">
-            <img src="https://raw.githubusercontent.com/itnewslat/assets/master/img/300x300/itn.jpg" alt="{{ authorName }}" class="rounded-circle img-fluid">
+            <img src="https://raw.githubusercontent.com/itnewslat/assets/master/img/300x300/itn.jpg" alt="{{ authorName | escape }}" class="rounded-circle img-fluid" loading="lazy" decoding="async">
           </div>
           <div class="author-info">
             <div class="author-header">
@@ -89,6 +89,25 @@
             </div>
           </div>
         </div>
+
+        <!-- Formulario de Suscripción al Boletín al pie de cada nota -->
+        <section class="post-newsletter-box" aria-label="Suscripción al Boletín ITNEWS.LAT" style="margin:28px 0; padding:22px 24px; border-radius:14px; background:linear-gradient(135deg,#07143a 0%,#0e2461 100%); color:#fff; border:1px solid rgba(56,189,248,0.4);">
+          <div style="font-size:11px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#7dd3fc; margin-bottom:6px;">
+            BOLETÍN EJECUTIVO ITNEWS.LAT
+          </div>
+          <h3 style="margin:0 0 8px 0; font-size:1.25rem; font-weight:800; color:#fff;">
+            Recibe las noticias clave de tecnología B2B en Latinoamérica
+          </h3>
+          <p style="margin:0 0 14px 0; font-size:0.93rem; color:#cbd5e1; line-height:1.5;">
+            Suscríbete gratis y recibe nuestro resumen semanal de ciberseguridad, IA, nube y telecomunicaciones directo en tu correo.
+          </p>
+          <form id="postNewsletterForm" action="/newsletter/gracias/" method="get" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <input type="email" name="email" required placeholder="tu.correo@empresa.com" aria-label="Correo electrónico" style="flex:1 1 220px; padding:10px 14px; border-radius:8px; border:1px solid rgba(255,255,255,0.25); background:#fff; color:#0f172a; font-size:14px;" />
+            <button type="submit" style="padding:10px 20px; border-radius:8px; border:none; background:#38bdf8; color:#050c24; font-weight:800; font-size:14px; cursor:pointer; white-space:nowrap;">
+              Suscribirme gratis &rarr;
+            </button>
+          </form>
+        </section>
 
         <!-- Social Share Bar (Bottom full) -->
         {% include posts/share-bar.html %}

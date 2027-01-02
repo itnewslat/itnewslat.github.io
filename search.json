@@ -2,6 +2,20 @@
 layout: null
 ---
 [
+  {% assign alvy = site.data.asi_lo_veo_yo %}
+  {% if alvy and alvy.visible != false and alvy.titulo %}
+    {
+      "title"      : {{ alvy.titulo | prepend: "ASÍ LO VEO YO: " | jsonify }},
+      "category"   : "Opinión",
+      "categories" : ["Opinión", "Latinoamérica"],
+      "tags"       : "Opinión, Así lo veo yo, EDGAR RINCON",
+      "url"        : "{{ site.baseurl }}/asi-lo-veo-yo/",
+      "date"       : "{{ site.time | date: '%Y-%m-%d' }}",
+      "superNews"  : false,
+      "image"      : "https://itnews.lat/assets/imagenes/asi-lo-veo-yo-banner.jpg",
+      "detailImage": "https://itnews.lat/assets/imagenes/asi-lo-veo-yo-banner.jpg"
+    },
+  {% endif %}
   {% for post in site.posts limit: 400 %}
     {
       "title"      : {{ post.title | jsonify }},

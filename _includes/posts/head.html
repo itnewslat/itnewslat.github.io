@@ -4,10 +4,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
-  <!-- SEO Descriptions & Canonical -->
-  {% assign rawSnippet = page.content | strip_html | replace: 'Resumen Ejecutivo ITNEWS', '' | normalize_whitespace | truncate: 160 | escape %}
+  <!-- SEO Descriptions & Canonical (sin empezar con "Por...") -->
+  {% assign baseDesc = page.description | default: page.takeaways.first | default: page.content %}
+  {% assign cleanDesc = baseDesc | strip_html | replace: 'Resumen Ejecutivo ITNEWS', '' | normalize_whitespace %}
+  {% assign descStart = cleanDesc | slice: 0, 4 %}
+  {% if descStart == 'Por ' or descStart == 'Por:' or descStart == 'por ' %}
+    {% assign cleanDesc = cleanDesc | remove_first: 'Por ' | remove_first: 'Por: ' | remove_first: 'por ' %}
+  {% endif %}
+  {% assign rawSnippet = cleanDesc | truncate: 158 | escape %}
   <meta name="description" content="{{ rawSnippet }}">
-  <meta name="author" content="{{ page.author | default: 'Edgar C. Rincón M.' }}">
+  <meta name="author" content="{{ page.author | default: 'EDGAR RINCON' }}">
   <link rel="canonical" href="https://itnews.lat{{ page.url }}">
   <link rel="alternate" type="application/rss+xml" title="ITNEWS.LAT RSS Feed" href="https://itnews.lat/feed.xml">
   <link rel="alternate" hreflang="es" href="https://itnews.lat{{ page.url }}">

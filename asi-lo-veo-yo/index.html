@@ -7,6 +7,14 @@ layout: null
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-T2N9Z05VFK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-T2N9Z05VFK');
+  </script>
   <title>{{ alvy.titulo | default: "ASÍ LO VEO YO — Artículo de Opinión por EDGAR RINCON" }} | ITNEWS.LAT</title>
   <meta name="description" content="{{ alvy.resumen | default: 'Columna de opinión tecnológica B2B por EDGAR RINCON en ITNEWS.LAT.' | strip_html | escape }}" />
   <link rel="canonical" href="https://itnews.lat/asi-lo-veo-yo/" />
