@@ -129,7 +129,7 @@ published: true
 
 <div class="archive-wrap">
   <div class="archive-hero">
-    <h1><i class="fa fa-archive"></i> Archivo Histórico ITNEWS.LAT (2018 – 2026)</h1>
+    <h1><i class="fa fa-archive"></i> Archivo Histórico ITNEWS.LAT (2018 – 2027)</h1>
     <p>Consulta y busca en nuestra hemeroteca tecnológica de América Latina clasificada por año, país y categoría.</p>
   </div>
 
@@ -159,6 +159,7 @@ published: true
 
   <div class="archive-years-bar" id="histYearsBar">
     <button type="button" class="year-pill active" data-year="">Todos</button>
+    <button type="button" class="year-pill" data-year="2027">2027</button>
     <button type="button" class="year-pill" data-year="2026">2026</button>
     <button type="button" class="year-pill" data-year="2025">2025</button>
     <button type="button" class="year-pill" data-year="2024">2024</button>
@@ -213,7 +214,7 @@ published: true
         return true;
       });
 
-      statusText.textContent = `${filtered.length} noticias encontradas` + (selectedYear ? ` en ${selectedYear}` : ' (2018 – 2026)');
+      statusText.textContent = `${filtered.length} noticias encontradas` + (selectedYear ? ` en ${selectedYear}` : ' (2018 – 2027)');
 
       if (filtered.length === 0) {
         resultsList.innerHTML = '<div style="padding:28px; text-align:center; color:#64748b;">No se encontraron noticias con esos filtros.</div>';

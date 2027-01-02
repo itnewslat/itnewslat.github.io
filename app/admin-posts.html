@@ -1263,7 +1263,8 @@
       <div class="recent-posts-body" id="recentPostsBody">
         <div class="recent-posts-toolbar">
           <select id="recentPostsYearSelect" class="input-text" style="max-width: 125px; padding: 8px 10px; font-size: 13px; font-weight: 600;">
-            <option value="2026" selected>Año 2026</option>
+            <option value="2027" selected>Año 2027</option>
+            <option value="2026">Año 2026</option>
             <option value="2025">Año 2025</option>
             <option value="2024">Año 2024</option>
             <option value="2023">Año 2023</option>
@@ -1273,7 +1274,7 @@
             <option value="2019">Año 2019</option>
             <option value="2018">Año 2018</option>
           </select>
-          <input type="text" id="recentPostsSearch" class="input-text" placeholder="Buscar entre las notas del año seleccionado por palabra clave o fecha (ej. 2026-10-30, kaspersky...)" style="flex: 1; padding: 8px 12px; font-size: 13px;">
+          <input type="text" id="recentPostsSearch" class="input-text" placeholder="Buscar entre las notas del año seleccionado por palabra clave o fecha (ej. 2027-01-02, kaspersky...)" style="flex: 1; padding: 8px 12px; font-size: 13px;">
         </div>
         <div id="recentPostsList" class="recent-posts-list">
           <div style="color: var(--text-muted); font-size: 13px; padding: 12px; text-align: center;">
@@ -3136,7 +3137,7 @@ ${currentBody.slice(0, 7000)}`;
       let allRepoPostFiles = [];
 
       function applyYearFilterToRecentPosts() {
-        const selectedYear = (recentPostsYearSelect && recentPostsYearSelect.value) ? recentPostsYearSelect.value : '2026';
+        const selectedYear = (recentPostsYearSelect && recentPostsYearSelect.value) ? recentPostsYearSelect.value : String(new Date().getFullYear());
         cachedRecentPosts = allRepoPostFiles.filter(f => f.startsWith(`${selectedYear}-`) || f.startsWith(`${selectedYear}/`));
         recentPostsCountBadge.textContent = `${cachedRecentPosts.length} notas en ${selectedYear}`;
         renderRecentPostsList(recentPostsSearch.value.trim().toLowerCase());
@@ -3183,7 +3184,7 @@ ${currentBody.slice(0, 7000)}`;
         const token = getActiveGhToken();
         const headers = { 'Accept': 'application/vnd.github.v3+json' };
         if (token) headers['Authorization'] = `Bearer ${token}`;
-        const selectedYear = (recentPostsYearSelect && recentPostsYearSelect.value) ? recentPostsYearSelect.value : '2026';
+        const selectedYear = (recentPostsYearSelect && recentPostsYearSelect.value) ? recentPostsYearSelect.value : String(new Date().getFullYear());
 
         recentPostsList.innerHTML = `
           <div style="color: var(--accent); font-size: 13px; padding: 14px; text-align: center;">
